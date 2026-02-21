@@ -1,0 +1,43 @@
+================================================================================
+  HOW THE APP WORKS ON YOUR PHONE
+================================================================================
+
+1. LABELS (RED, CLEAR)
+   --------------------
+   - Object name and confidence are shown in RED with a black outline so they
+     stay readable on any background.
+   - The box around the object is also red. Text size is large (48sp).
+
+2. HOLD RESULT FOR A FEW SECONDS
+   -------------------------------
+   - When you point the camera at an object, the label and box stay on screen
+     for 2.5 seconds after the object was last seen.
+   - So if you hold the same object in view, the label stays. When you move
+     the camera away, the label stays for 2.5 seconds then disappears.
+
+3. AUDIO (OBJECT NAME)
+   --------------------
+   - When an object is detected, the app speaks its name (e.g. "person", "car")
+     using the phone’s text-to-speech (English).
+   - Each object name is spoken at most once every 3 seconds so it doesn’t
+     repeat too often.
+
+4. STORAGE ON YOUR PHONE
+   ----------------------
+   - Yes. Each time an object name is spoken, the app appends one line to a
+     log file on the phone:
+       Time (date & time) + object name
+   - File name: detection_log.txt
+   - Location: app’s private storage (internal).
+   - Path (for developers): getFilesDir() + "/detection_log.txt"
+   - On the device you can’t open this folder easily without root or backup
+     tools. The app keeps the log for your session; you can add a “Share log”
+     option later to export it.
+
+SUMMARY
+-------
+- Red, clear labels that hold for 2.5 seconds.
+- Spoken object name (audio) with 3-second cooldown per label.
+- Detections are stored in detection_log.txt in the app’s storage.
+
+================================================================================

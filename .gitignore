@@ -1,0 +1,22 @@
+# Android/Gradle build outputs
+**/build/
+*.apk
+*.aab
+
+# Gradle local machine config
+.gradle/
+**/local.properties
+
+# IDE files
+.idea/
+*.iml
+
+# Python cache/env
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS artifacts
+.DS_Store
+Thumbs.db

@@ -1,0 +1,51 @@
+================================================================================
+  PEOPLE DATABASE – STORE PHOTO + NAME, CAMERA SAYS THE PERSON'S NAME
+================================================================================
+
+WHAT YOU CAN DO
+---------------
+1. Open "People" from the main camera screen (tap the People button).
+2. Add a person: tap +, enter name, take a clear face photo. The app detects the
+   face and saves name + photo (and face embedding if you add the optional model).
+3. When the camera sees a registered face, it shows "Name: <name>" in a blue box
+   and speaks the name (with the same cooldown as objects).
+
+HOW IT WORKS
+------------
+- The app keeps a small database (Room) of persons: name, photo path, and
+  optionally a "face embedding" (a vector that represents the face).
+- When you add a person, the app uses ML Kit to detect a face in the photo,
+  crops it, and (if the optional face embedding model is present) computes an
+  embedding and stores it.
+- In the camera view, the app periodically runs face detection. For each face
+  found, it computes an embedding and compares it to stored embeddings. If the
+  similarity is high enough (e.g. ≥ 0.5), it shows and speaks that person's name.
+
+WITHOUT FACE EMBEDDING MODEL
+-----------------------------
+- You can still add people (name + photo). They are stored and shown in the
+  People list. The camera will not say their name until you add the optional
+  face embedding model.
+
+WITH FACE EMBEDDING MODEL (optional)
+------------------------------------
+- To get "camera says the person's name", you need a TFLite model that turns a
+  face image into a vector (embedding). Place it in app assets as:
+    face_embedding.tflite
+- Typical spec: input 112x112 or 160x160 RGB, output 128 or 192 floats.
+- Example: FaceNet-style models (e.g. from TensorFlow Hub or Hugging Face).
+  Search for "face embedding tflite" or "FaceNet tflite".
+- After adding the model, rebuild the app. When you add a person, the app will
+  compute and store the embedding. When the camera sees that face, it will
+  recognize and say the name.
+
+SUMMARY
+-------
+- People screen: add (name + face photo). Data is stored on the phone in the
+  app database.
+- Camera: if you added face_embedding.tflite and registered people with it,
+  the camera will show "Name: X" and speak the name when it recognizes the face.
+- Without the embedding model, the People list is still useful to store who
+  you’ve added; recognition will work once you add the model.
+
+================================================================================

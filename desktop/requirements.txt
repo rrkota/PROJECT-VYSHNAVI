@@ -1,0 +1,11 @@
+# Real-Time Object Detection - YOLOv3 (Desktop)
+# Tech stack per presentation: Python 3.8+, PyTorch, OpenCV, NumPy
+# Run: pip install -r requirements.txt
+
+torch>=1.9.0
+torchvision>=0.10.0
+opencv-python>=4.5.0
+numpy>=1.19.0
+pandas>=1.2.0
+# Ultralytics YOLOv3 (matches Slide 22: torch.hub.load('ultralytics/yolov3', 'yolov3'))
+ultralytics>=8.0.0

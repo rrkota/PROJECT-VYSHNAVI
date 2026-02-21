@@ -1,0 +1,39 @@
+================================================================================
+  FINAL STEPS TO GET THE APP RUNNING ON YOUR PHONE
+================================================================================
+
+1. ADD THE TFLite MODEL (one time)
+   --------------------------------
+   Open PowerShell and run:
+
+      cd C:\Users\kravi\Desktop\PROJECT-VYSHNAVI\android
+      .\download_tflite_model.ps1
+
+   This puts "detect.tflite" in app\src\main\assets\
+   (The app loads the model from assets only – no cache.)
+
+2. BUILD THE APK
+   -------------
+   - Open Android Studio.
+   - File → Open → select: PROJECT-VYSHNAVI\android
+   - Wait for Gradle sync.
+   - Build → Build Bundle(s) / APK(s) → Build APK(s)
+
+3. INSTALL ON YOUR PHONE
+   ----------------------
+   - Connect the phone via USB (USB debugging on).
+   - In Android Studio: select your device → Run (green play).
+   OR copy the APK to your phone and install:
+      android\app\build\outputs\apk\debug\app-debug.apk
+
+4. OPEN THE APP
+   -------------
+   You should see: "Detection on – point camera at objects".
+   Point the camera at people, cars, etc. Green boxes and labels will appear.
+
+If you see "Model failed" or "Add detect.tflite":
+- Ensure you ran download_tflite_model.ps1 and that detect.tflite is in
+  android\app\src\main\assets\
+- Rebuild the APK and reinstall.
+
+================================================================================

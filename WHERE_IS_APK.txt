@@ -1,0 +1,38 @@
+================================================================================
+  WHERE IS THE APK AFTER BUILD IN ANDROID STUDIO?
+================================================================================
+
+The APK is NOT directly under:
+   C:\Users\kravi\Desktop\PROJECT-VYSHNAVI\android\app
+
+It is inside the "build" folder:
+
+   C:\Users\kravi\Desktop\PROJECT-VYSHNAVI\android\app\build\outputs\apk\debug\app-debug.apk
+
+Full path (copy-paste into Windows Explorer address bar):
+   %USERPROFILE%\Desktop\PROJECT-VYSHNAVI\android\app\build\outputs\apk\debug
+
+Or:
+   C:\Users\kravi\Desktop\PROJECT-VYSHNAVI\android\app\build\outputs\apk\debug
+
+The file name is:  app-debug.apk
+
+----------------------------------------------------------------------
+HOW TO FIND IT IN ANDROID STUDIO
+----------------------------------------------------------------------
+1. After Build -> Build APK(s) finishes, a notification appears at bottom right.
+2. Click "locate" in that notification - it opens the folder containing app-debug.apk.
+3. Or: View -> Tool Windows -> Build. In Build output, look for the path to the APK.
+
+----------------------------------------------------------------------
+COPY APK TO PROJECT FOLDER (EASY TO FIND FOR PHONE)
+----------------------------------------------------------------------
+1. Open the folder above and copy  app-debug.apk
+2. Paste it here:  C:\Users\kravi\Desktop\PROJECT-VYSHNAVI\
+3. You can rename the copy to  YOLOv3Detection.apk  if you want.
+4. Copy that file to your phone and tap to install.
+
+Or run:  copy_apk_to_project_folder.bat  (from PROJECT-VYSHNAVI folder)
+        - It copies app-debug.apk to PROJECT-VYSHNAVI\YOLOv3Detection.apk
+
+================================================================================

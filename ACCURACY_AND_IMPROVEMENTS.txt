@@ -1,0 +1,56 @@
+================================================================================
+  OBJECT DETECTION ACCURACY – WHY WRONG LABELS & HOW TO IMPROVE
+================================================================================
+
+WHY YOU SEE WRONG NAMES (e.g. PRINTER → TOILET, BED SHEET → VASE)
+-----------------------------------------------------------------
+- The app uses a pre-trained model (e.g. COCO/EfficientDet) that knows only
+  ~80–90 fixed categories (person, car, bottle, vase, toilet, etc.).
+- It has never seen your exact “printer” or “flower bed sheet” – it guesses
+  by shape/color. Printers and toilets can look similar (boxy); patterned
+  fabric can look like “vase” to the model.
+- So 100% accuracy on all objects is not possible with this single generic
+  model. You can still improve a lot.
+
+WHAT WE DID IN THE APP
+----------------------
+- Confidence threshold is set to 0.65: only detections the model is fairly
+  confident about are shown and spoken. Low-confidence (and often wrong) labels
+  are hidden. If you still get wrong labels, you can raise it to 0.70 or 0.75
+  in code (CONFIDENCE_THRESHOLD in MainActivity.kt).
+
+HOW TO GET BETTER ACCURACY
+--------------------------
+1. Raise the threshold (fewer but more reliable labels)
+   - In MainActivity.kt, change CONFIDENCE_THRESHOLD to 0.70f or 0.75f.
+   - Only high-confidence detections will appear.
+
+2. Use a bigger model (better accuracy, slightly slower)
+   - Replace detect.tflite with EfficientDet-Lite2 or Lite3 (larger, more
+     accurate). Download from TensorFlow Hub / model zoo and name it
+     detect.tflite in assets.
+
+3. Custom objects (printer, bed sheet, your products)
+   - For “100%” on specific items you need a custom model that was trained
+     on those items (e.g. “printer”, “bed sheet”, “my product A”).
+   - Options:
+     - Train your own classifier/detector (TensorFlow Lite Model Maker, or
+       train in Python then export to TFLite) and replace detect.tflite.
+     - Use a separate “custom” TFLite model that only recognizes your
+       classes; the app would need a small change to load that model for
+       a “custom mode”.
+
+4. Person names (your family/friends)
+   - Use the in-app “People” feature: add (photo + name) in the People
+     screen. The app uses face recognition to say the person’s name when
+     the camera sees them. See HOW_PEOPLE_RECOGNITION_WORKS.txt.
+
+SUMMARY
+-------
+- 100% accuracy on every possible object is not possible with one generic
+  model; you can get close for specific objects with a custom model.
+- We reduced wrong labels by using a 0.65 confidence threshold.
+- For custom items: train a model on your classes and use it in the app.
+- For persons: use the People DB + face recognition in the app.
+
+================================================================================

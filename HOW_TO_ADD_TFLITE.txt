@@ -1,0 +1,50 @@
+================================================================================
+  HOW TO ADD TFLite MODEL SO THE APP RUNS DETECTION ON YOUR PHONE
+================================================================================
+
+The app loads "detect.tflite" from assets (no cache). The model MUST have
+TFLite Model Metadata (e.g. EfficientDet-Lite0). Use the script below for
+a compatible model.
+
+----------------------------------------------------------------------
+OPTION 1 - Run the download script (recommended)
+----------------------------------------------------------------------
+1. Open PowerShell.
+2. Run:
+      cd C:\Users\kravi\Desktop\PROJECT-VYSHNAVI\android
+      .\download_tflite_model.ps1
+3. If you get "execution policy" error, run first:
+      Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+4. Open the project in Android Studio.
+5. Build -> Build APK(s).
+6. Install the new APK on your phone (copy to phone or use Run).
+
+----------------------------------------------------------------------
+OPTION 2 - Manual: use a Task-Vision compatible model
+----------------------------------------------------------------------
+The app uses TensorFlow Lite Task Vision ObjectDetector. The model must
+have TFLite Model Metadata (DetectionPostProcess-style outputs).
+
+1. Download a compatible .tflite (e.g. EfficientDet-Lite0 with metadata):
+   https://github.com/schu-lab/Tensorflow-Object-Detection/raw/refs/heads/main/efficientdet_lite0.tflite
+
+2. Save or rename the file as "detect.tflite".
+
+3. Copy it to:
+   PROJECT-VYSHNAVI\android\app\src\main\assets\
+
+   (Create app\src\main\assets if it does not exist.)
+
+4. Build -> Build APK(s) and install on your phone.
+
+----------------------------------------------------------------------
+After adding the model
+----------------------------------------------------------------------
+- Rebuild the app and reinstall. Open the app.
+- You should see "Detection on – point camera at objects".
+- Point the camera at objects; green boxes and labels appear.
+
+If you see "Model failed: ..." the .tflite does not have the required
+metadata. Use Option 1 to get a compatible model.
+
+================================================================================

@@ -1,0 +1,38 @@
+================================================================================
+  HOW TO GET THE APK AND RUN ON YOUR PHONE
+================================================================================
+
+OPTION 1 - If you have Java 17 installed
+----------------------------------------
+1. Open Command Prompt.
+2. Run:
+      cd C:\Users\kravi\Desktop\PROJECT-VYSHNAVI
+      build_and_copy_apk.bat
+3. When build finishes, find the APK in this folder:
+      YOLOv3Detection.apk
+4. Copy YOLOv3Detection.apk to your phone (USB, WhatsApp, Drive, etc.).
+5. On the phone, tap the file and install. Allow "Install from unknown sources" if asked.
+
+
+OPTION 2 - Using Android Studio (no Java in PATH needed)
+---------------------------------------------------------
+1. Install Android Studio from https://developer.android.com/studio
+2. Open Android Studio -> File -> Open
+3. Select folder: C:\Users\kravi\Desktop\PROJECT-VYSHNAVI\android
+4. Wait for Gradle sync.
+5. Menu: Build -> Build Bundle(s) / APK(s) -> Build APK(s)
+6. When done, click "Locate" in the notification, or go to:
+      android\app\build\outputs\apk\debug\app-debug.apk
+7. Copy app-debug.apk to this project folder (PROJECT-VYSHNAVI) if you want it here.
+8. Copy the APK to your phone and tap to install.
+
+
+FINAL APK FILE
+--------------
+After building, the file you need on your phone is:
+  - YOLOv3Detection.apk  (if you used build_and_copy_apk.bat), or
+  - app-debug.apk         (from android\app\build\outputs\apk\debug\)
+
+Both are the same app. Copy to phone -> Install -> Open.
+
+================================================================================
